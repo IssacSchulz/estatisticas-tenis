@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {estatisticasPartida,historico} from '../src/estatisticas.js';
+test('saque e break',()=>{const r=estatisticasPartida({primeiroSaqueDentro:60,primeiroSaqueFora:40,pontosGanhosPrimeiroSaque:45,breakPointsEnfrentados:4,breakPointsSalvos:3,winners:20,errosNaoForcados:12});assert.equal(r.pctPrimeiroSaque,60);assert.equal(r.pctBreakPointsSalvos,75);assert.equal(r.saldoWinnersErros,8)});
+test('histórico',()=>{assert.equal(historico([{vitoria:true,setsGanhos:2,setsPerdidos:0},{vitoria:false,setsGanhos:1,setsPerdidos:2}]).pctVitorias,50)});
